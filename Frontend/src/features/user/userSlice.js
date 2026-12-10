@@ -14,14 +14,24 @@ export const fetchUser = createAsyncThunk('user/fetchUser', async (token) => {
 })
 
 export const updateUser = createAsyncThunk('user/update', async ({ userData, token }) => {
-    const { data } = await api.post('/api/user/update', userData, {
-        headers: { Authorization: `Bearer ${token}` }
-    })
-    if (data.success) {
-        toast.success(data.message)
-        return data.user
-    } else {
+    try {
+        const { data } = await api.post('/api/user/update', userData, {
+            headers: { Authorization: `Bearer ${token}` },
+            timeout: 60000, // 60 second por request cancel hoye error dekhabe
+        })
+
+        if (data.success) {
+            toast.success(data.message)
+            return data.user
+        }
+
         toast.error(data.message)
+    } catch (error) {
+        toast.error(
+            error.code === 'ECONNABORTED'
+                ? 'Upload timed out. Please try a smaller photo or check your network.'
+                : error.message
+        )
     }
 
     return null
@@ -43,5 +53,7 @@ const userSlice = createSlice({
             })
     }
 })
+
+
 
 export default userSlice.reducer

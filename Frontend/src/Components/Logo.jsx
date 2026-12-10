@@ -16,4 +16,4 @@ const Logo = ({ className = 'w-36', onClick }) => {
     )
 }
 
-export default Logo
+export default Logo // login page fini
