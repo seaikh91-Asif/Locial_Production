@@ -20,7 +20,7 @@ const ProfileModel = ({setShowEdit}) => {
         profile_picture: null,
         full_name: user?.full_name || '',
         cover_photo: null,
-    })
+    }
 
     const [isSaving, setIsSaving] = useState(false);
 
@@ -28,13 +28,25 @@ const ProfileModel = ({setShowEdit}) => {
         e.preventDefault()
 
         // Validate image files
-        if (editForm.profile_picture && (!editForm.profile_picture.type.startsWith('image/') || editForm.profile_picture.size > 2_000_000)) {
-            toast.error('Profile picture must be an image under 2 MB');
-            return;
+        if (editForm.profile_picture) {
+            if (!editForm.profile_picture.type.startsWith('image/')) {
+                toast.error('Profile picture must be an image file')
+                return;
+            }
+            if (editForm.profile_picture.size > 4_000_000) {
+                toast.error('Profile picture must be under 4 MB')
+                return;
+            }
         }
-        if (editForm.cover_photo && (!editForm.cover_photo.type.startsWith('image/') || editForm.cover_photo.size > 2_000_000)) {
-            toast.error('Cover photo must be an image under 2 MB');
-            return;
+        if (editForm.cover_photo) {
+            if (!editForm.cover_photo.type.startsWith('image/')) {
+                toast.error('Cover photo must be an image file')
+                return;
+            }
+            if (editForm.cover_photo.size > 4_000_000) {
+                toast.error('Cover photo must be under 4 MB')
+                return;
+            }
         }
 
         setIsSaving(true);
